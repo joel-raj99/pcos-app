@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Zenvyra pink-family design tokens */
+  --zenvyra-canvas: #fff5f7;
+  --zenvyra-surface: #ffffff;
+  --zenvyra-input: #fff9fb;
+  --zenvyra-tint: #fce7f3;
+  --zenvyra-border: #f3cddb;
+  --zenvyra-border-hover: #eaabc3;
+  --zenvyra-primary: #db2777;
+  --zenvyra-primary-hover: #be185d;
+  --zenvyra-primary-active: #9d174d;
+  --zenvyra-blossom: #f472b6;
+  --zenvyra-ink: #3b0a1f;
+  --zenvyra-body: #6b2741;
+  --zenvyra-muted: #8c4b64;
+  --zenvyra-error: #be123c;
+  --zenvyra-error-bg: #fff1f2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-zenvyra-canvas: var(--zenvyra-canvas);
+  --color-zenvyra-surface: var(--zenvyra-surface);
+  --color-zenvyra-input: var(--zenvyra-input);
+  --color-zenvyra-tint: var(--zenvyra-tint);
+  --color-zenvyra-border: var(--zenvyra-border);
+  --color-zenvyra-border-hover: var(--zenvyra-border-hover);
+  --color-zenvyra-primary: var(--zenvyra-primary);
+  --color-zenvyra-primary-hover: var(--zenvyra-primary-hover);
+  --color-zenvyra-primary-active: var(--zenvyra-primary-active);
+  --color-zenvyra-blossom: var(--zenvyra-blossom);
+  --color-zenvyra-ink: var(--zenvyra-ink);
+  --color-zenvyra-body: var(--zenvyra-body);
+  --color-zenvyra-muted: var(--zenvyra-muted);
+  --color-zenvyra-error: var(--zenvyra-error);
+  --color-zenvyra-error-bg: var(--zenvyra-error-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes zenvyra-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zenvyra-enter {
+  animation: zenvyra-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zenvyra-link {
+  position: relative;
+  display: inline-block;
+}
+
+.zenvyra-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zenvyra-link:hover::after,
+.zenvyra-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zenvyra-enter {
+    animation: none;
+  }
+  .zenvyra-link::after {
+    transition: none;
+  }
+}
